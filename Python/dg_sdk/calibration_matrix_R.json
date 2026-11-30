@@ -1,0 +1,142 @@
+{
+  "version": 3,
+  "type": "manus_to_gripper_semantic_median_linear_regression",
+  "formula": "Y = W @ X + b",
+  "alignment": "Each MANUS repetition is independently anchored. Within every semantic anchor interval it is phase-normalized to the Gripper timeline. MANUS repetitions are combined by point-wise median. Each saved CSV row is therefore one MANUS-Gripper training pair. SegmentIndex, SegmentName, SegmentStart, SegmentEnd, and SemanticPhase are retained as alignment QC metadata and are not regression inputs.",
+  "fingers": {
+    "thumb": {
+      "input_columns": [
+        "Thumb_CMC_Spread",
+        "Thumb_CMC_Flex",
+        "Thumb_PIP_Flex",
+        "Thumb_DIP_Flex"
+      ],
+      "output_columns": [
+        "Gripper_J1",
+        "Gripper_J2",
+        "Gripper_J3",
+        "Gripper_J4"
+      ],
+      "matrix_W": [
+        [
+          -0.06162965026769886,
+          -1.389968564695447,
+          0.23489452469089267,
+          -0.26097686962440736
+        ],
+        [
+          -0.8369261423156128,
+          -0.18192171268503754,
+          -0.8489473288507885,
+          -0.4210232299586417
+        ],
+        [
+          -1.195644946358366,
+          -1.5752218978093528,
+          1.3611601156085147,
+          0.18775077791721434
+        ],
+        [
+          -0.12527891555268583,
+          0.33720494583106886,
+          0.16823876329453857,
+          0.30518637237123153
+        ]
+      ],
+      "bias_b": [
+        74.30255082491183,
+        15.120811410415783,
+        80.89300458097782,
+        8.660578126347183
+      ],
+      "training_samples": 4780,
+      "training_rmse": 13.791271557673495,
+      "training_mae": 10.522164402435823,
+      "joint_metrics": {
+        "Gripper_J1": {
+          "rmse": 10.348029173730216,
+          "mae": 7.6714163737148064
+        },
+        "Gripper_J2": {
+          "rmse": 14.846415956033917,
+          "mae": 11.710446460518273
+        },
+        "Gripper_J3": {
+          "rmse": 11.018371511884977,
+          "mae": 8.809073584585867
+        },
+        "Gripper_J4": {
+          "rmse": 17.660532251778427,
+          "mae": 13.897721190924315
+        }
+      }
+    },
+    "pinky": {
+      "input_columns": [
+        "Pinky_MCP_Spread",
+        "Pinky_MCP_Flex",
+        "Pinky_PIP_Flex",
+        "Pinky_DIP_Flex"
+      ],
+      "output_columns": [
+        "Gripper_J17",
+        "Gripper_J18",
+        "Gripper_J19",
+        "Gripper_J20"
+      ],
+      "matrix_W": [
+        [
+          0.24593079356565922,
+          0.4970910043226773,
+          -0.31538319051150177,
+          0.22609783135662953
+        ],
+        [
+          -0.4965753126949133,
+          0.017006422348626066,
+          -0.15985424827034947,
+          -0.030037190993697907
+        ],
+        [
+          0.21860926754497326,
+          1.528644309360852,
+          0.0767108854680365,
+          0.022132845875973972
+        ],
+        [
+          -0.060513033795940745,
+          -0.220824122652027,
+          0.8198620713193326,
+          0.4335983904201941
+        ]
+      ],
+      "bias_b": [
+        1.7632238581338857,
+        7.772659785717446,
+        -18.410680348714706,
+        6.705568910615703
+      ],
+      "training_samples": 2302,
+      "training_rmse": 11.640419576347167,
+      "training_mae": 8.668112699560186,
+      "joint_metrics": {
+        "Gripper_J17": {
+          "rmse": 12.648635669559605,
+          "mae": 10.870176008249853
+        },
+        "Gripper_J18": {
+          "rmse": 4.693688113257092,
+          "mae": 4.0822598866890205
+        },
+        "Gripper_J19": {
+          "rmse": 15.650642912438911,
+          "mae": 11.622678537742923
+        },
+        "Gripper_J20": {
+          "rmse": 10.725490929331134,
+          "mae": 8.097336365558954
+        }
+      }
+    }
+  }
+}

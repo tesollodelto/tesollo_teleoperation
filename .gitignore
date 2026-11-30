@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# Locally installed MANUS SDK (do not commit)
+/Python/manus_sdk/
+*.lic
