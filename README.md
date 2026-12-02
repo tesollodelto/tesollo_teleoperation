@@ -51,12 +51,12 @@ Linux operation and other software versions have not been validated for this int
 │   ├── rb_sdk/
 │   │   ├── rb_client.py
 │   │   └── tracker_calibration.py
-│   └── manus_sdk/  # add separately; not included
+│   └── manus_sdk/  # included MANUS Python SDK 3.2.1
 ├── LICENSE
 └── Third-party notices/
 ```
 
-The MANUS SDK directory shown above is added locally by the user; it is not shipped in this repository.
+The MANUS Python SDK 3.2.1 for Windows is included in `Python/manus_sdk/`. MANUS Core must still be installed separately.
 
 ## Installation
 
@@ -70,21 +70,16 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install cffi numpy scipy
 ```
 
-### Install the MANUS SDK separately
+### Verify the included MANUS SDK
 
-The MANUS SDK is **not included** in this repository.
-
-1. Open the [official MANUS SDK download instructions](https://docs.manus-meta.com/3.2.0/Plugins/SDK/getting%20started/) and follow the MANUS Downloads link.
-2. Download `MANUS_Core_3.2.1_SDK_Windows.zip` and extract it outside this repository.
-3. Copy the entire `Python/manus_sdk/` directory from the extracted SDK into this project's `Python/` directory. Do not overwrite `Python/examples/sdk_client.py` with the original MANUS example.
-4. Confirm the following layout (key files only). Keep all files in the copied SDK directory and retain the original SDK license and notices from the downloaded package.
+The MANUS Python SDK 3.2.1 is included in this repository. No separate SDK download or copy is required. Confirm the following layout (key files only):
 
 ```text
 Python/
 ├── examples/sdk_client.py
 ├── dg_sdk/
 ├── rb_sdk/
-└── manus_sdk/                   # copied from official SDK
+└── manus_sdk/                   # included SDK
     ├── __init__.py
     ├── manus_wrapper.py
     ├── generated/
@@ -101,7 +96,7 @@ cd Python
 cd ..
 ```
 
-An appropriate MANUS license with SDK access is required. The copied SDK directory is excluded from Git by `.gitignore`.
+An appropriate MANUS license with SDK access is required.
 
 ## Configuration
 
@@ -204,7 +199,7 @@ This project incorporates code based on the MANUS Python SDK example and integra
 
 This software contains source code provided by Manus Technology Group B.V.
 
-The MANUS SDK is not distributed in this repository. MANUS-derived example code and the separately obtained SDK remain subject to the applicable MANUS Software License Agreement. See the original [MANUS license](LICENSE) and [retained third-party notices](Third-party%20notices/) (provided for reference; the SDK binaries are not included). Third-party components retain their respective license terms. No blanket open-source license or additional redistribution rights are granted by this README.
+The included MANUS Python SDK and MANUS-derived example code remain subject to the applicable MANUS Software License Agreement. See the original [MANUS license](LICENSE) and [third-party notices](Third-party%20notices/). Third-party components retain their respective license terms. No blanket open-source license or additional redistribution rights are granted by this README.
 
 The original DG SDK is subject to the [BSD 3-Clause License](Python/dg_sdk/LICENSE). See [component license notices](THIRD_PARTY_NOTICES.md) for scope. No separate license has been assigned here to newly developed integration code.
 

@@ -2,6 +2,5 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# Locally installed MANUS SDK (do not commit)
-/Python/manus_sdk/
+# Exclude local license key files
 *.lic

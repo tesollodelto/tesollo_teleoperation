@@ -44,7 +44,7 @@ Linux 및 다른 버전의 통합 동작은 검증되지 않았습니다.
     │   ├── left/
     │   └── right/
     ├── rb_sdk/                 # RB 통신 및 Tracker 좌표 변환
-    └── manus_sdk/              # 별도 복사 (미포함)
+    └── manus_sdk/              # MANUS Python SDK 3.2.1 포함
 ```
 
 ## 설치
@@ -59,21 +59,16 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install cffi numpy scipy
 ```
 
-### MANUS SDK 별도 설치
+### 포함된 MANUS SDK 확인
 
-본 Repository에는 **MANUS SDK가 포함되어 있지 않습니다.**
-
-1. [MANUS 공식 SDK 다운로드 안내](https://docs.manus-meta.com/3.2.0/Plugins/SDK/getting%20started/)에서 MANUS Downloads 링크로 이동합니다.
-2. `MANUS_Core_3.2.1_SDK_Windows.zip`을 다운로드하고 프로젝트 외부에 압축을 해제합니다.
-3. 압축 해제한 SDK의 `Python/manus_sdk/` 폴더 전체를 본 프로젝트의 `Python/` 폴더 아래에 복사합니다. MANUS 원본 예제로 본 프로젝트의 `Python/examples/sdk_client.py`를 덮어쓰지 마십시오.
-4. 아래 경로에 주요 파일이 있는지 확인합니다. 복사한 SDK 폴더의 모든 파일과 다운로드한 원본의 라이선스 및 고지문을 유지하십시오.
+본 Repository에는 Windows용 MANUS Python SDK 3.2.1이 포함되어 있으므로 별도의 SDK 다운로드 및 복사 과정은 필요하지 않습니다. MANUS Core는 별도로 설치해야 합니다. 아래 경로에 주요 파일이 있는지 확인합니다.
 
 ```text
 Python/
 ├── examples/sdk_client.py
 ├── dg_sdk/
 ├── rb_sdk/
-└── manus_sdk/                   # 공식 SDK에서 복사
+└── manus_sdk/                   # 포함된 SDK
     ├── __init__.py
     ├── manus_wrapper.py
     ├── generated/
@@ -90,7 +85,7 @@ cd Python
 cd ..
 ```
 
-SDK 사용 권한이 활성화된 MANUS 라이선스가 필요합니다. 복사한 SDK 폴더는 `.gitignore`를 통해 Git 추적 대상에서 제외됩니다.
+SDK 사용 권한이 활성화된 MANUS 라이선스가 필요합니다.
 
 ## 설정
 
@@ -160,4 +155,4 @@ MANUS Tracker → TrackerCalibration → 작업 공간 검사
 
 This software contains source code provided by Manus Technology Group B.V.
 
-MANUS SDK는 본 Repository에서 배포하지 않습니다. MANUS 파생 코드 및 별도로 취득한 SDK는 [MANUS 원본 라이선스](LICENSE)의 적용을 받습니다. [Third-party notices](Third-party%20notices/)에는 MANUS SDK 원본의 외부 라이브러리 고지문을 참고용으로 유지합니다(SDK 바이너리 미포함). 기존 TESOLLO DG SDK는 [BSD 3-Clause License](Python/dg_sdk/LICENSE)의 적용을 받습니다. 상세 범위는 [구성 요소별 고지](THIRD_PARTY_NOTICES.md)를 참조하십시오. 신규 통합 코드에는 별도의 라이선스를 임의로 부여하지 않았으며, 이 README는 추가 재배포 권한을 부여하지 않습니다.
+본 Repository에 포함된 MANUS Python SDK 및 MANUS 파생 코드는 [MANUS 원본 라이선스](LICENSE)의 적용을 받습니다. [Third-party notices](Third-party%20notices/)에는 MANUS SDK의 외부 라이브러리 고지문을 포함합니다. 기존 TESOLLO DG SDK는 [BSD 3-Clause License](Python/dg_sdk/LICENSE)의 적용을 받습니다. 상세 범위는 [구성 요소별 고지](THIRD_PARTY_NOTICES.md)를 참조하십시오. 신규 통합 코드에는 별도의 라이선스를 임의로 부여하지 않았으며, 이 README는 추가 재배포 권한을 부여하지 않습니다.
