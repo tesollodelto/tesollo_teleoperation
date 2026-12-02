@@ -4,6 +4,10 @@
 
 TESOLLO DG-5F 다관절 로봇핸드, Rainbow Robotics RB5 협동로봇, MANUS 데이터 글러브 및 VIVE Tracker를 연동하는 Python 기반 텔레오퍼레이션 예제입니다. 손가락 움직임을 DG-5F 관절 명령으로 변환하고 손목의 상대 움직임을 RB5 TCP 목표 위치 및 자세로 변환합니다. 좌측, 우측 및 양측 제어를 지원합니다.
 
+<p align="center">
+  <img src="assets/teleoperation-lid-opening.gif" width="800">
+</p>
+
 ## 주요 기능
 
 - 좌우 보정 행렬 및 관절 제한을 이용한 손가락 모션 리타게팅

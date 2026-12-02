@@ -6,6 +6,10 @@ A Python-based teleoperation example integrating the TESOLLO DG-5F dexterous rob
 
 The application maps human finger motion to DG-5F joint commands and converts relative wrist motion into RB5 Cartesian TCP targets. It supports left-hand, right-hand, and dual-side configurations.
 
+<p align="center">
+  <img src="assets/teleoperation-lid-opening.gif" width="800">
+</p>
+
 ## Features
 
 - DG-5F hand motion retargeting using side-specific calibration matrices and joint limits.
